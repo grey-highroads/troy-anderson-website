@@ -6,6 +6,10 @@ Custom editorial website for Troy Anderson, built with Next.js, TypeScript, Reac
 
 Read [the current handoff](docs/CURRENT_HANDOFF.md), [working guidelines](docs/WORKING_GUIDELINES.md), and `AGENTS.md` before making changes. The handoff describes implemented behavior, remaining work and the relevant operating guides. [Launch status](docs/LAUNCH_STATUS.md) records external setup and outstanding acceptance checks; a repository commit alone does not prove deployment or domain activation.
 
+## Current operations (December 4, 2026)
+
+The client domain is live. HTTP www requests permanently redirect to HTTPS; bare-domain redirects remain intact. Sanity publishes refresh Cloudflare directly. The legacy CMS-to-GitHub preview trigger is disabled; Pages retains push/manual builds. See [current handoff](docs/CURRENT_HANDOFF.md) for live verification limits and [router operations](cloudflare/hosting-router/README.md) for deployment/rollback.
+
 ## Current site
 
 - Six routes: `/`, `/about/`, `/book/`, `/media/`, `/contact/`, and unlinked `/press/`. Press is publicly reachable and noindex, not authenticated.
@@ -47,4 +51,4 @@ Generate Next.js route types before the first type check in a fresh checkout. Th
 
 Primary runtime review: [Workers](https://troy-anderson-website.grey-4fe.workers.dev/). Secondary preview: [GitHub Pages](https://grey-highroads.github.io/troy-anderson-website/). Hosted editor: [Sanity Studio](https://troy-anderson.sanity.studio/).
 
-Main pushes trigger the workflows in `.github/workflows/`; the workflow named `cloudflare-test` deploys the website Worker also used by the production routing setup. The separate ingress router is not deployed by that workflow. Keep Pages and its CMS webhook until retirement is explicitly agreed.
+Main pushes trigger the workflows in `.github/workflows/`; the workflow named `cloudflare-test` deploys the website Worker also used by the production routing setup. The separate ingress router is not deployed by that workflow. Pages remains available, but its CMS rebuild webhook was disabled December 3; preserve the separate Cloudflare publishing connection.

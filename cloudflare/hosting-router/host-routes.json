@@ -10,6 +10,7 @@
     "redirect": "troy-test.hr-host.com"
   },
   "www.lifecoachtroy.com": {
-    "site": "troy"
+    "site": "troy",
+    "forceHttps": true
   }
 }

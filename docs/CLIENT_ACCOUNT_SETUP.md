@@ -8,6 +8,12 @@ November 20 approval allows all four website DNS records together: www uses Clou
 
 Contact recipient is recorded as verified `admin@lifecoachtroy.com`, with visitor Reply-to, www restriction and active bot controls. Grey retained Free with its documented duplicate-entry limitation. See [contact operations](CONTACT_DELIVERY.md).
 
+## November 21 pricing correction
+
+Live dashboard inspection found Sanity Free with 2 of 20 included seats and Formspree Free with 8 of 50 account-wide monthly submissions. Workers Paid was Grey’s pre-existing shared $5/month subscription, not a separate Troy subscription; metered account usage showed no additional charges so far that billing period. These are dated observations, not a December billing audit. There was no verified additional recurring Troy-specific service expense to pass through at that time. The earlier $540/year and $2,700/five-year pricing PDF and conditional $180/$900 figures must not be reused as verified costs. Personal/Growth upgrades are optional decisions, not existing charges.
+
+Grey specified no management fee; additional features, code changes and adjustments are available à la carte at $200/hour with scope/cost agreed before work. Client domain/email remain separately paid. Any future paid capacity or allocation of shared costs needs an explicit decision; five-year calculations are not vendor price locks.
+
 ## Service decisions and handoff
 
 Agree support scope, recurring charge, backups/recovery, credential renewal, retention/privacy and transition assistance with Troy. Confirm the designated editor can use the hosted Studio and the recipient can receive/reply before recording acceptance. Do not assume historical service prices or shared-account allowances still apply.

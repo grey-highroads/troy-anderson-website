@@ -1,6 +1,12 @@
-# Production launch status — November 20, 2026
+# Production launch status — updated December 4, 2026
 
 **Our hosting setup is complete. Matthew can add all four DNS records together.** Grey clarified that Troy has no existing website or traffic to protect, and the team has approved going live. This supersedes the previous verification-first hold, staged launch and coordinated cutover requirements. There is no requirement for Matthew to wait for an intermediate confirmation.
+
+## December 4 verification update
+
+The site is now live. Actual bare HTTP/HTTPS redirects, www HTTP-to-HTTPS redirect, all five public indexable pages, intentionally noindex Press, sitemap, robots and linked homepage CSS/JS passed public checks. The contact page renders and public form configuration is available; no inquiry was submitted, so mailbox/reply acceptance remains unverified by this check. No new DNS or email changes were made. Cloudflare certificate dashboard status, physical-device acceptance and other checklist items below were not re-audited.
+
+The HTTPS redirect and disabled legacy Sanity-to-GitHub publishing trigger are documented in [the current handoff](CURRENT_HANDOFF.md). The remaining November 20 preparation record below is historical; do not repeat the DNS cutover.
 
 ## Completed on our side
 

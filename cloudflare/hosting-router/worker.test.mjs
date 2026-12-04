@@ -6,6 +6,7 @@ const routes = {
   "sites.hr-host.com": { site: "troy" },
   "troy-test.hr-host.com": { site: "troy" },
   "troy-root-test.hr-host.com": { site: "troy", redirect: "troy-test.hr-host.com" },
+  "www.lifecoachtroy.com": { site: "troy", forceHttps: true },
 };
 function env(fetch) { return { HOST_ROUTES: JSON.stringify(routes), TROY: { fetch } }; }
 
@@ -32,6 +33,25 @@ test("canonical redirect preserves encoded path/query and fixes host/protocol/po
   const response = await worker.fetch(new Request("http://troy-root-test.hr-host.com:8080//other.test/book%20excerpt/?x=1&x=2"), env(() => assert.fail("Unexpected backend call")));
   assert.equal(response.status, 301);
   assert.equal(response.headers.get("Location"), "https://troy-test.hr-host.com//other.test/book%20excerpt/?x=1&x=2");
+});
+
+test("Troy HTTP redirects to HTTPS with method-preserving status and exact path/query", async () => {
+  const request = new Request("http://www.lifecoachtroy.com:8080//other.test/book%20excerpt/?x=1&x=2", { method: "POST", body: "preserved" });
+  const response = await worker.fetch(request, env(() => assert.fail("Unexpected backend call")));
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("Location"), "https://www.lifecoachtroy.com//other.test/book%20excerpt/?x=1&x=2");
+});
+
+test("Troy HTTPS and other configured HTTP hosts continue forwarding unchanged", async () => {
+  for (const url of ["https://www.lifecoachtroy.com/contact/", "http://troy-test.hr-host.com/about/"]) {
+    const request = new Request(url);
+    const response = await worker.fetch(request, env(async forwarded => {
+      assert.equal(forwarded, request);
+      return new Response("unchanged");
+    }));
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "unchanged");
+  }
 });
 
 test("missing configuration, missing binding and invalid redirects fail closed", async () => {

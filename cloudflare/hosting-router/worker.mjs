@@ -22,6 +22,11 @@ export default {
       url.port = "";
       return new Response(null, { status: 301, headers: { Location: url.href, "Cache-Control": "no-store" } });
     }
+    if (route.forceHttps === true && url.protocol === "http:") {
+      url.protocol = "https:";
+      url.port = "";
+      return new Response(null, { status: 308, headers: { Location: url.href, "Cache-Control": "no-store" } });
+    }
     if (!env.TROY || typeof env.TROY.fetch !== "function") {
       return new Response("Website temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
     }
